@@ -1,0 +1,56 @@
+SUPERVISED PREDICTION COMPARISON — ACTUAL RUN
+Python package: scikit-learn 1.10.0
+
+REGRESSION: fictional delivery-time estimation
+Features: distance_km, traffic_index_0_to_10, package_weight_kg
+Target: delivery_time_minutes (numeric)
+Rows: total=20, development=15, held_out=5
+Validation: 4-fold CV on development rows; lower MAE is better.
+DummyRegressor: CV MAE=22.067 +/- 4.451
+LinearRegression: CV MAE=2.443 +/- 0.631
+PolynomialRegression_degree_2: CV MAE=2.137 +/- 1.527
+Selected model: PolynomialRegression_degree_2
+Held-out MAE=1.285
+Held-out RMSE=1.898
+Held-out R2=0.996
+Held-out examples (actual -> predicted minutes):
+  18.0 -> 17.9
+  89.0 -> 92.7
+  80.0 -> 82.0
+  22.0 -> 21.7
+  49.0 -> 48.7
+Prediction shape check: (5,) (expected (5,))
+
+CLASSIFICATION: built-in scikit-learn wine dataset
+Features: 13 numeric wine measurements; target: wine class (0, 1, 2)
+Rows: total=178, development=133, held_out=45
+Validation: 5-fold CV accuracy on development rows; higher is better.
+LogisticRegression: CV accuracy=0.992 +/- 0.015
+KNN: CV accuracy=0.947 +/- 0.039
+SVM_RBF: CV accuracy=0.992 +/- 0.015
+Selected model: LogisticRegression
+Held-out accuracy=1.000
+Prediction shape check: (45,) (expected (45,))
+Allowed predicted classes: [0, 1, 2]
+First 10 held-out examples (actual -> predicted class):
+  0 -> 0
+  1 -> 1
+  0 -> 0
+  0 -> 0
+  1 -> 1
+  0 -> 0
+  0 -> 0
+  1 -> 1
+  1 -> 1
+  2 -> 2
+
+OBSERVATIONS
+- Regression predicts a numeric delivery-time estimate in minutes.
+- Classification predicts one of the wine dataset's discrete class labels.
+- Validation scores are used for model choice; held-out rows are evaluated only after selection.
+- These small teaching experiments do not establish real delivery or wine-lab performance.
+
+BOUNDARY / FAILURE CHECKS
+- Empty feature input: a fitted scikit-learn estimator cannot make a meaningful prediction from zero feature rows; callers should reject empty batches before prediction.
+- Single-row prediction: reshape one example to (1, n_features); expected prediction shape is (1,).
+- Input feature count mismatch: scikit-learn raises a ValueError; the caller must supply the same feature columns used during fitting.

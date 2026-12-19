@@ -1,0 +1,6 @@
+test_empty_batch_is_not_silently_accepted_by_estimator (test_predictors.PredictionBehaviorTests.test_empty_batch_is_not_silently_accepted_by_estimator) ... ok
+test_single_regression_prediction_has_one_value (test_predictors.PredictionBehaviorTests.test_single_regression_prediction_has_one_value) ... ok
+test_wine_classifier_outputs_allowed_labels (test_predictors.PredictionBehaviorTests.test_wine_classifier_outputs_allowed_labels) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+OK
